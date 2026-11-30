@@ -1,6 +1,6 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from app.schemas.ticket import TicketCreate
-from app.services.ai_service import analyze_ticket
+from app.services.ai_services import analyze_ticket
 
 router = APIRouter()
 
@@ -11,6 +11,7 @@ def create_ticket(ticket: TicketCreate):
     return {
       "customer_name": ticket.customer_name,
       "message": ticket.message,
+      "ai_analysis": analysis,
       "status": "Ticket received successfully"
     }
   except Exception as e:
