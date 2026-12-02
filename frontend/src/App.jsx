@@ -3,6 +3,8 @@ import { ToastContainer } from "react-toastify";
 import Sidebar from "./components/Sidebar";
 import Dashboard from "./pages/Dashboard";
 import CreateTicket from "./pages/CreateTicket";
+import Tickets from "./pages/Tickets";
+import TicketDetails from "./pages/TicketDetails";
 
 function App() {
   return (
@@ -13,6 +15,8 @@ function App() {
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/create-ticket" element={<CreateTicket />} />
+          <Route path="/tickets" element={<Tickets />} />
+          <Route path="/tickets/:ticketId" element={<TicketDetails />} />
         </Routes>
 
         <ToastContainer theme="dark" />

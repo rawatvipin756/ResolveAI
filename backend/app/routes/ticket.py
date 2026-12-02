@@ -1,9 +1,11 @@
 from fastapi import APIRouter, HTTPException
 from bson import ObjectId
 from app.schemas.ticket import TicketCreate
+from app.services.ai_services import analyze_ticket
 from app.services.ai_services import stream_analyze_ticket
 from app.database.db import tickets_collection
 from fastapi.responses import StreamingResponse
+from fastapi.encoders import jsonable_encoder
 
 router = APIRouter()
 
@@ -23,27 +25,47 @@ def serialize_ticket(ticket):
   ticket["ticket_id"] = str(ticket.pop("_id"))
   return convert_object_ids(ticket)
 
+
+
 @router.post("/tickets")
 def create_ticket(ticket: TicketCreate):
-  try:
-    analysis=stream_analyze_ticket(ticket.message)
-    ticket_data={
-      "customer_name": ticket.customer_name,
-      "message": ticket.message,
-      "ai_analysis": analysis,
-      "status": "Open"
-    }
-    result=tickets_collection.insert_one(ticket_data)
-    response_data = {
-      "ticket_id": str(result.inserted_id),
-      **ticket_data
-    }
-    return convert_object_ids(response_data)
-  except Exception as e:
-    raise HTTPException(
-      status_code=500,
-      detail=str(e)
-    )
+    try:
+        # Generate AI analysis
+        analysis = analyze_ticket(ticket.message)
+
+        if not isinstance(analysis, dict):
+            raise TypeError("AI analysis must return a dictionary")
+
+        # Prepare ticket data
+        ticket_data = {
+            "customer_name": ticket.customer_name,
+            "message": ticket.message,
+            "ai_analysis": analysis,
+            "status": "Open"
+        }
+
+        # Save in MongoDB
+        result = tickets_collection.insert_one(ticket_data)
+
+        # Prepare response
+        response_data = {
+            "ticket_id": str(result.inserted_id),
+            **ticket_data
+        }
+
+        # Convert any nested ObjectIds to strings
+        return jsonable_encoder(
+            response_data,
+            custom_encoder={ObjectId: str}
+        )
+
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=str(e)
+        )
+
+
 
 
 @router.post("/tickets/stream")
@@ -79,29 +101,44 @@ def get_ticket(ticket_id:str):
   except Exception as e:
     raise HTTPException(status_code=500, detail=str(e))
 
-@router.patch("/tickets/{ticket_id}") 
-def update_tickets(ticket_id:str,status:str):
-  try:
-    if not ObjectId.is_valid(ticket_id):
-      raise HTTPException(status_code=400, detail="Invalid ticket ID")
-    allowed_statuses=["Open","In Progress","Resolved"]
-    if status not in allowed_statuses:
-      raise HTTPException(status_code=400, detail="Invalid status")
-    result=tickets_collection.update_one(
-      {"_id": ObjectId(ticket_id)},
-      {"$set": {"status": status}}
-    )
-    if result.matched_count == 0:
-      raise HTTPException(status_code=404, detail="Ticket not found")
-    return {
-      "message": "Ticket status updated successfully",
-      "ticket_id": ticket_id,
-      "status": status
-    }
-  except HTTPException:
-    raise
-  except Exception as e:
-    raise HTTPException(status_code=500, detail=str(e))
+@router.patch("/tickets/{ticket_id}")
+def update_ticket(ticket_id: str, data: dict):
+    try:
+        if not ObjectId.is_valid(ticket_id):
+            raise HTTPException(
+                status_code=400,
+                detail="Invalid ticket ID"
+            )
+
+        status = data.get("status")
+
+        allowed_statuses = ["Open", "In Progress", "Resolved"]
+
+        if not status or status.strip().title() not in allowed_statuses:
+            raise HTTPException(
+                status_code=400,
+                detail="Invalid status"
+            )
+
+        status = status.strip().title()
+
+        result = tickets_collection.update_one(
+            {"_id": ObjectId(ticket_id)},
+            {"$set": {"status": status}}
+        )
+
+        if result.matched_count == 0:
+            raise HTTPException(
+                status_code=404,
+                detail="Ticket not found"
+            )
+
+        return {"message": "Status updated successfully", "status": status}
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
     
 @router.delete("/tickets/{ticket_id}")
 def delete_tickets(ticket_id:str):

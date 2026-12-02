@@ -26,9 +26,14 @@ function CreateTicket() {
       setCustomerName("");
       setMessage("");
     } catch (error) {
-      console.error(error);
-      toast.error("Failed to create ticket.");
-    } finally {
+  console.error("Error:", error.message);
+  console.error("Backend response:", error.response?.data);
+  console.error("Status:", error.response?.status);
+
+  toast.error(
+    error.response?.data?.detail || "Failed to create ticket."
+  );
+} finally {
       setLoading(false);
     }
   };
