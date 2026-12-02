@@ -1,8 +1,9 @@
 from fastapi import APIRouter, HTTPException
 from bson import ObjectId
 from app.schemas.ticket import TicketCreate
-from app.services.ai_services import analyze_ticket
+from app.services.ai_services import stream_analyze_ticket
 from app.database.db import tickets_collection
+from fastapi.responses import StreamingResponse
 
 router = APIRouter()
 
@@ -25,7 +26,7 @@ def serialize_ticket(ticket):
 @router.post("/tickets")
 def create_ticket(ticket: TicketCreate):
   try:
-    analysis=analyze_ticket(ticket.message)
+    analysis=stream_analyze_ticket(ticket.message)
     ticket_data={
       "customer_name": ticket.customer_name,
       "message": ticket.message,
@@ -43,6 +44,14 @@ def create_ticket(ticket: TicketCreate):
       status_code=500,
       detail=str(e)
     )
+
+
+@router.post("/tickets/stream")
+def stream_ticket(ticket: TicketCreate):
+  return StreamingResponse(
+    stream_analyze_ticket(ticket.message),
+    media_type="text/plain"
+  )
 
 @router.get("/tickets")
 def get_tickets():
