@@ -176,7 +176,7 @@ function CreateTicket() {
             AI Analysis in Progress...
           </h3>
 
-          <pre className="text-xs sm:text-sm text-slate-300 whitespace-pre-wrap break-words leading-6 sm:leading-7 overflow-hidden">
+          <pre className="text-xs sm:text-sm text-slate-300 whitespace-pre-wrap break-word leading-6 sm:leading-7 overflow-hidden">
             {streamingText || "Waiting for AI response..."}
           </pre>
 
@@ -207,21 +207,21 @@ function CreateTicket() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
             <div className="bg-slate-800/60 rounded-lg p-3">
               <p className="text-slate-400 text-xs sm:text-sm">Category</p>
-              <p className="font-medium mt-1 break-words">
+              <p className="font-medium mt-1 break-word">
                 {analysis.category}
               </p>
             </div>
 
             <div className="bg-slate-800/60 rounded-lg p-3">
               <p className="text-slate-400 text-xs sm:text-sm">Priority</p>
-              <p className="font-medium mt-1 break-words">
+              <p className="font-medium mt-1 break-word">
                 {analysis.priority}
               </p>
             </div>
 
             <div className="bg-slate-800/60 rounded-lg p-3">
               <p className="text-slate-400 text-xs sm:text-sm">Sentiment</p>
-              <p className="font-medium mt-1 break-words">
+              <p className="font-medium mt-1 break-word">
                 {analysis.sentiment}
               </p>
             </div>
@@ -230,7 +230,7 @@ function CreateTicket() {
           {/* Summary */}
           <div className="mb-5">
             <p className="text-slate-400 text-sm">Summary</p>
-            <p className="mt-2 text-sm sm:text-base leading-7 break-words">
+            <p className="mt-2 text-sm sm:text-base leading-7 break-word">
               {analysis.summary}
             </p>
           </div>
@@ -238,7 +238,7 @@ function CreateTicket() {
           {/* Suggested Reply */}
           <div>
             <p className="text-slate-400 text-sm">Suggested Reply</p>
-            <p className="mt-2 text-sm sm:text-base leading-7 break-words">
+            <p className="mt-2 text-sm sm:text-base leading-7 break-word">
               {analysis.suggested_reply}
             </p>
           </div>

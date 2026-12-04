@@ -88,12 +88,12 @@ function TicketDetails() {
         </h3>
 
         <p className="text-slate-400 text-sm">Customer Name</p>
-        <p className="mb-4 break-words">
+        <p className="mb-4 break-word">
           {ticket.customer_name}
         </p>
 
         <p className="text-slate-400 text-sm">Customer Issue</p>
-        <p className="mt-2 leading-7 whitespace-pre-wrap break-words">
+        <p className="mt-2 leading-7 whitespace-pre-wrap break-word">
           {ticket.message}
         </p>
       </div>
@@ -107,21 +107,21 @@ function TicketDetails() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mb-6">
           <div className="bg-slate-800/50 rounded-lg p-3 sm:p-4">
             <p className="text-slate-400 text-sm">Category</p>
-            <p className="font-medium mt-1 break-words">
+            <p className="font-medium mt-1 break-word">
               {analysis.category || "N/A"}
             </p>
           </div>
 
           <div className="bg-slate-800/50 rounded-lg p-3 sm:p-4">
             <p className="text-slate-400 text-sm">Priority</p>
-            <p className="font-medium mt-1 break-words">
+            <p className="font-medium mt-1 break-word">
               {analysis.priority || "N/A"}
             </p>
           </div>
 
           <div className="bg-slate-800/50 rounded-lg p-3 sm:p-4">
             <p className="text-slate-400 text-sm">Sentiment</p>
-            <p className="font-medium mt-1 break-words">
+            <p className="font-medium mt-1 break-word">
               {analysis.sentiment || "N/A"}
             </p>
           </div>
@@ -130,7 +130,7 @@ function TicketDetails() {
         {/* AI Summary */}
         <div className="mb-6">
           <p className="text-slate-400 text-sm">AI Summary</p>
-          <p className="mt-2 leading-7 whitespace-pre-wrap break-words">
+          <p className="mt-2 leading-7 whitespace-pre-wrap break-word">
             {analysis.summary || "No summary available."}
           </p>
         </div>
@@ -169,7 +169,7 @@ function TicketDetails() {
         <h3 className="text-lg sm:text-xl font-semibold mb-3">
           Ticket Status
         </h3>
-        <p className="text-slate-300 break-words">
+        <p className="text-slate-300 break-word">
           {ticket.status}
         </p>
       </div>

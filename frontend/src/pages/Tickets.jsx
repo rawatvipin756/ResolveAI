@@ -194,7 +194,7 @@ function Tickets() {
               >
                 <div className="flex justify-between items-start gap-3 mb-3">
                   <div className="min-w-0">
-                    <h3 className="font-semibold break-words">
+                    <h3 className="font-semibold break-word">
                       {ticket.customer_name}
                     </h3>
                     <p className="text-xs text-slate-500 mt-1">
@@ -211,14 +211,14 @@ function Tickets() {
                   </span>
                 </div>
 
-                <p className="text-sm text-slate-400 leading-relaxed mb-4 break-words">
+                <p className="text-sm text-slate-400 leading-relaxed mb-4 break-word">
                   {ticket.message}
                 </p>
 
                 <div className="grid grid-cols-2 gap-3 text-sm mb-4">
                   <div>
                     <p className="text-xs text-slate-500 mb-1">Category</p>
-                    <p className="text-slate-300 break-words">
+                    <p className="text-slate-300 break-word">
                       {ticket.ai_analysis?.category || "N/A"}
                     </p>
                   </div>
@@ -280,7 +280,7 @@ function Tickets() {
 
           {/* Desktop and Tablet Table */}
           <div className="hidden md:block overflow-x-auto bg-slate-900 border border-slate-800 rounded-xl">
-            <table className="w-full min-w-[900px] text-left">
+            <table className="w-full min-w-225 text-left">
               <thead className="bg-slate-800 text-slate-300">
                 <tr>
                   <th className="p-4">Customer</th>
