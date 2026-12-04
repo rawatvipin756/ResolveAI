@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import Sidebar from "./components/Sidebar";
@@ -9,15 +10,17 @@ import TicketDetails from "./pages/TicketDetails";
 function App() {
   return (
     <BrowserRouter>
-      <div className="flex min-h-screen bg-slate-950 text-white">
+      <div className="flex flex-col md:flex-row min-h-screen bg-slate-950 text-white">
         <Sidebar />
 
-        <Routes>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/create-ticket" element={<CreateTicket />} />
-          <Route path="/tickets" element={<Tickets />} />
-          <Route path="/tickets/:ticketId" element={<TicketDetails />} />
-        </Routes>
+        <main className="flex-1 min-w-0">
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/create-ticket" element={<CreateTicket />} />
+            <Route path="/tickets" element={<Tickets />} />
+            <Route path="/tickets/:ticketId" element={<TicketDetails />} />
+          </Routes>
+        </main>
 
         <ToastContainer theme="dark" />
       </div>
